@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# ProyectaPro - Mockup de Plataforma
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este es el mockup interactivo de la plataforma digital para la formulación de proyectos de inversión pública e IOARR.
 
-Currently, two official plugins are available:
+## Descripción
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El proyecto consiste en la creación de una plataforma digital orientada a profesionales, estudiantes y organizaciones que requieren aprender, elaborar o recibir acompañamiento para el llenado de documentación técnica relacionada con proyectos de inversión pública.
 
-## React Compiler
+La propuesta de valor es transformar el conocimiento experto tradicional en un servicio digital accesible, escalable y disponible bajo demanda.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Vistas Incluidas en el Mockup
 
-## Expanding the ESLint configuration
+1. **Landing Page (`/`):** Presenta la propuesta de valor y los planes de suscripción (Estudiante, Profesional, Corporativo). Incluye modal de inicio de sesión.
+2. **Dashboard (`/dashboard`):** Panel de control simulado con estadísticas del usuario y proyectos recientes.
+3. **Workspace (`/workspace`):** Editor del proyecto con:
+   - Panel de navegación lateral por secciones (Resumen, Identificación, Formulación, Evaluación).
+   - Tooltips interactivos con guías normativas para cada campo.
+   - Simulación de un asistente de IA que autocompleta/mejora campos específicos.
+   - Panel lateral desplegable con un Mentor Experto (chat 24/7).
+4. **Biblioteca de Formatos (`/templates`):** Vista para buscar y filtrar plantillas disponibles según el nivel de suscripción.
+5. **Mi Equipo (`/team`):** Vista para la gestión colaborativa y de roles incluida en el plan Corporativo.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tecnologías Utilizadas
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **React 19**
+- **TypeScript**
+- **Vite** (Herramienta de construcción)
+- **Tailwind CSS v4** (Estilos y diseño UI)
+- **React Router v7** (Navegación entre vistas)
+- **Lucide React** (Iconografía)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Instrucciones para Ejecutar
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Para correr este mockup en tu computadora local:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Abre una terminal y navega hasta la carpeta `app`:
+   ```bash
+   cd app
+   ```
+2. (Opcional) Si aún no lo has hecho, instala las dependencias:
+   ```bash
+   npm install
+   ```
+3. Inicia el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+4. Abre tu navegador en la URL que indique la consola (generalmente `http://localhost:5173/`).
