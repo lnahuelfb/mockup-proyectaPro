@@ -4,14 +4,12 @@ import {
   Download, 
   MessageSquare, 
   Info, 
-  ChevronRight, 
-  FileText, 
-  Send,
   Wand2,
   AlertCircle,
-  BrainCircuit,
   Check
 } from 'lucide-react';
+import { Sidebar } from '../components/Workspace/Sidebar';
+import { MentorChat } from '../components/Workspace/MentorChat';
 
 export default function Workspace() {
   const [showChat, setShowChat] = useState(true);
@@ -55,55 +53,7 @@ export default function Workspace() {
 
   return (
     <div className="flex h-[calc(100vh-73px)] overflow-hidden w-full bg-slate-100">
-      {/* Sidebar - Navegación del Documento */}
-      <div className="w-64 bg-white border-r border-slate-200 flex flex-col hidden md:flex">
-        <div className="p-4 border-b border-slate-200">
-          <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <FileText className="w-4 h-4 text-primary-600" />
-            Estructura (PIP)
-          </h2>
-        </div>
-        <div className="flex-1 overflow-y-auto py-2">
-          <ul className="space-y-1">
-            <li 
-              onClick={() => setActiveSection('resumen')}
-              className={`px-4 py-2 font-medium cursor-pointer text-sm ${activeSection === 'resumen' ? 'bg-primary-50 text-primary-700 border-r-2 border-primary-600' : 'text-slate-600 hover:bg-slate-50'}`}
-            >
-              1. Resumen Ejecutivo
-            </li>
-            <li 
-              onClick={() => setActiveSection('identificacion')}
-              className={`px-4 py-2 font-medium cursor-pointer text-sm ${activeSection === 'identificacion' ? 'bg-primary-50 text-primary-700 border-r-2 border-primary-600' : 'text-slate-600 hover:bg-slate-50'}`}
-            >
-              2. Identificación
-            </li>
-            <li 
-              onClick={() => setActiveSection('identificacion')}
-              className="px-8 py-1 text-slate-500 hover:text-slate-800 cursor-pointer text-xs flex items-center gap-1"
-            >
-              <ChevronRight className="w-3 h-3" /> 2.1 Diagnóstico
-            </li>
-            <li 
-              onClick={() => setActiveSection('identificacion')}
-              className="px-8 py-1 text-slate-500 hover:text-slate-800 cursor-pointer text-xs flex items-center gap-1"
-            >
-              <ChevronRight className="w-3 h-3" /> 2.2 Problema Central
-            </li>
-            <li 
-              onClick={() => setActiveSection('formulacion')}
-              className={`px-4 py-2 font-medium cursor-pointer text-sm ${activeSection === 'formulacion' ? 'bg-primary-50 text-primary-700 border-r-2 border-primary-600' : 'text-slate-600 hover:bg-slate-50'}`}
-            >
-              3. Formulación
-            </li>
-            <li 
-              onClick={() => setActiveSection('evaluacion')}
-              className={`px-4 py-2 font-medium cursor-pointer text-sm ${activeSection === 'evaluacion' ? 'bg-primary-50 text-primary-700 border-r-2 border-primary-600' : 'text-slate-600 hover:bg-slate-50'}`}
-            >
-              4. Evaluación
-            </li>
-          </ul>
-        </div>
-      </div>
+      <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
 
       {/* Editor Principal */}
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -378,45 +328,14 @@ export default function Workspace() {
         </div>
       </div>
 
-      {/* Sidebar - Mentor / Chat Inteligente */}
-      {showChat && (
-        <div className="w-80 bg-white border-l border-slate-200 flex flex-col shadow-xl z-20 transition-all">
-          <div className="p-4 border-b border-slate-200 bg-primary-600 text-white flex justify-between items-center">
-            <div className="flex items-center gap-2">
-              <BrainCircuit className="w-5 h-5" />
-              <h3 className="font-semibold">Mentor Inteligente</h3>
-            </div>
-            <button onClick={() => setShowChat(false)} className="text-white/80 hover:text-white">
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-          
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
-            {chatMessages.map((msg, idx) => (
-              <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] p-3 rounded-lg text-sm shadow-sm ${msg.role === 'user' ? 'bg-primary-600 text-white rounded-br-none' : 'bg-white border border-slate-200 text-slate-700 rounded-bl-none'}`}>
-                  {msg.text}
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          <div className="p-4 bg-white border-t border-slate-200">
-            <form onSubmit={handleSendMessage} className="relative">
-              <input 
-                type="text" 
-                value={inputText}
-                onChange={e => setInputText(e.target.value)}
-                placeholder="Pregúntale a tu mentor..."
-                className="w-full border border-slate-300 rounded-full pl-4 pr-10 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
-              />
-              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 text-primary-600 hover:text-primary-700 p-1">
-                <Send className="w-4 h-4" />
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      <MentorChat 
+        showChat={showChat} 
+        setShowChat={setShowChat} 
+        chatMessages={chatMessages} 
+        inputText={inputText} 
+        setInputText={setInputText} 
+        handleSendMessage={handleSendMessage} 
+      />
     </div>
   );
 }

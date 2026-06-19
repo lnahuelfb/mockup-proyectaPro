@@ -1,4 +1,6 @@
 import { Users, UserPlus, Shield, MoreHorizontal, Mail } from 'lucide-react';
+import { Card, CardHeader, CardContent } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
 
 export default function Team() {
   const members = [
@@ -19,17 +21,17 @@ export default function Team() {
           <p className="text-slate-500 mt-1">Administra los accesos y roles de los colaboradores en tu organización.</p>
         </div>
         
-        <button className="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-md flex items-center gap-2 transition-colors shadow-sm">
+        <Button variant="primary" className="flex items-center gap-2">
           <UserPlus className="w-5 h-5" />
           Invitar Miembro
-        </button>
+        </Button>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 bg-slate-50/50 flex items-center gap-2">
+      <Card>
+        <CardHeader className="flex items-center gap-2">
           <Shield className="w-4 h-4 text-slate-500" />
           <span className="text-sm font-medium text-slate-700">Gestión de Accesos</span>
-        </div>
+        </CardHeader>
         
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -76,7 +78,7 @@ export default function Team() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

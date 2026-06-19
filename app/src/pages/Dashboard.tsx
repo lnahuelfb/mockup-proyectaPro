@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Plus, FileText, Clock, TrendingUp, MoreVertical } from 'lucide-react';
+import { Card, CardContent, CardHeader } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
 
 export default function Dashboard() {
   const projects = [
@@ -15,18 +17,17 @@ export default function Dashboard() {
           <h1 className="text-2xl font-bold text-slate-900">Mi Panel de Control</h1>
           <p className="text-slate-500">Bienvenido de vuelta. Continúa con la formulación de tus proyectos.</p>
         </div>
-        <Link 
-          to="/workspace" 
-          className="mt-4 md:mt-0 px-4 py-2 bg-primary-600 text-white font-medium rounded-md hover:bg-primary-700 transition-colors flex items-center gap-2 shadow-sm"
-        >
-          <Plus className="w-5 h-5" />
-          Nuevo Proyecto
+        <Link to="/workspace" className="mt-4 md:mt-0">
+          <Button variant="primary" className="flex items-center gap-2">
+            <Plus className="w-5 h-5" />
+            Nuevo Proyecto
+          </Button>
         </Link>
       </div>
 
       <div className="grid md:grid-cols-3 gap-6 mb-10">
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-          <div className="flex items-center gap-4">
+        <Card>
+          <CardContent className="flex items-center gap-4">
             <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center">
               <FileText className="w-6 h-6" />
             </div>
@@ -34,11 +35,11 @@ export default function Dashboard() {
               <p className="text-sm font-medium text-slate-500">Proyectos Activos</p>
               <h3 className="text-2xl font-bold text-slate-900">3</h3>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
         
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-          <div className="flex items-center gap-4">
+        <Card>
+          <CardContent className="flex items-center gap-4">
             <div className="w-12 h-12 bg-green-50 text-green-600 rounded-lg flex items-center justify-center">
               <TrendingUp className="w-6 h-6" />
             </div>
@@ -46,11 +47,11 @@ export default function Dashboard() {
               <p className="text-sm font-medium text-slate-500">Progreso Promedio</p>
               <h3 className="text-2xl font-bold text-slate-900">56%</h3>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-          <div className="flex items-center gap-4">
+        <Card>
+          <CardContent className="flex items-center gap-4">
             <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center">
               <Clock className="w-6 h-6" />
             </div>
@@ -58,15 +59,15 @@ export default function Dashboard() {
               <p className="text-sm font-medium text-slate-500">Horas Asesoría</p>
               <h3 className="text-2xl font-bold text-slate-900">12h</h3>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="px-6 py-5 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+      <Card>
+        <CardHeader>
           <h2 className="text-lg font-semibold text-slate-900">Documentos Recientes</h2>
           <button className="text-sm font-medium text-primary-600 hover:text-primary-700">Ver todos</button>
-        </div>
+        </CardHeader>
         
         <div className="divide-y divide-slate-200">
           {projects.map(project => (
@@ -110,7 +111,7 @@ export default function Dashboard() {
             </div>
           ))}
         </div>
-      </div>
+      </Card>
     </div>
   );
 }
