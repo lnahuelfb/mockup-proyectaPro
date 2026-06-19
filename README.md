@@ -33,16 +33,12 @@ La propuesta de valor es transformar el conocimiento experto tradicional en un s
 
 Para correr este mockup en tu computadora local:
 
-1. Abre una terminal y navega hasta la carpeta `app`:
-   ```bash
-   cd app
-   ```
-2. (Opcional) Si aún no lo has hecho, instala las dependencias:
+1. (Opcional) Si aún no lo has hecho, instala las dependencias en la carpeta raíz:
    ```bash
    npm install
    ```
-3. Inicia el servidor de desarrollo:
+2. Inicia el servidor de desarrollo:
    ```bash
    npm run dev
    ```
-4. Abre tu navegador en la URL que indique la consola (generalmente `http://localhost:5173/`).
+3. Abre tu navegador en la URL que indique la consola (generalmente `http://localhost:5173/`).
